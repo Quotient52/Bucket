@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; style-src 'self' 'unsafe-inline'">
+<title>Bucket</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🪣</span><b>Bucket</b></div>
+  <nav>
+    <button class="tab active" data-tab="download">Download</button>
+    <button class="tab" data-tab="settings">Settings</button>
+    <button class="tab" data-tab="about">About</button>
+  </nav>
+</header>
+
+<div id="engine" class="banner hidden"></div>
+
+<main>
+  <!-- DOWNLOAD -->
+  <section id="download" class="panel active">
+    <div class="urlbar">
+      <input id="url" type="text" placeholder="Paste a video link — YouTube, TikTok, Instagram, X, Reddit…" spellcheck="false">
+      <button id="paste" class="ghost">Paste</button>
+      <button id="go" class="primary">Download</button>
+    </div>
+    <div id="preview" class="preview hidden">
+      <img id="thumb" alt="">
+      <div><div id="ptitle" class="ptitle"></div><div id="pmeta" class="muted"></div></div>
+    </div>
+
+    <div class="card quality">
+      <div class="row">
+        <div class="seg" id="modeSeg">
+          <button data-v="video">Video</button><button data-v="audio">Audio</button>
+        </div>
+        <div class="muted" id="saveTo"></div>
+      </div>
+      <div id="videoOpts">
+        <label>Quality</label>
+        <div class="chips" id="qualityChips">
+          <button data-v="best">Best</button><button data-v="2160">4K</button><button data-v="1440">1440p</button>
+          <button data-v="1080">1080p</button><button data-v="720">720p</button><button data-v="480">480p</button><button data-v="360">360p</button>
+        </div>
+        <label>Format</label>
+        <div class="chips" id="formatChips">
+          <button data-v="mp4">MP4</button><button data-v="mkv">MKV</button><button data-v="webm">WEBM</button>
+        </div>
+      </div>
+      <div id="audioOpts" class="hidden">
+        <label>Audio format</label>
+        <div class="chips" id="audioChips">
+          <button data-v="mp3">MP3</button><button data-v="m4a">M4A</button><button data-v="opus">OPUS</button><button data-v="flac">FLAC</button><button data-v="wav">WAV</button>
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="playlist"> Playlist</label>
+        <label class="check"><input type="checkbox" id="subtitles"> Subtitles</label>
+        <label class="check"><input type="checkbox" id="embedThumb"> Embed cover</label>
+      </div>
+    </div>
+
+    <div id="queue" class="queue"></div>
+    <div id="empty" class="empty">Your downloads will appear here.</div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="panel">
+    <div class="card form">
+      <label>Download folder</label>
+      <div class="row"><input id="folder" readonly><button id="chooseFolder" class="ghost">Browse</button></div>
+      <label>Speed limit <span class="muted">(e.g. 2M, 500K — empty = unlimited)</span></label>
+      <input id="speedLimit" placeholder="Unlimited">
+      <label>Use cookies from browser <span class="muted">(for private / age-restricted videos)</span></label>
+      <select id="cookiesBrowser">
+        <option value="">None</option><option>chrome</option><option>firefox</option><option>edge</option>
+        <option>brave</option><option>opera</option><option>safari</option>
+      </select>
+      <label>File name template</label>
+      <input id="template">
+      <div class="row end"><button id="saveSettings" class="primary">Save settings</button></div>
+    </div>
+    <div class="card form">
+      <div class="row"><div><b>Download engine</b><div class="muted" id="engVer">…</div></div>
+        <button id="updateEngine" class="ghost">Update engine</button></div>
+      <div class="muted">Sites change often. Updating keeps TikTok, Instagram, YouTube and 1000+ others working.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="panel">
+    <div class="card about">
+      <div class="logo big">🪣</div>
+      <h2>Bucket</h2>
+      <p>A Light-Weight, Open-Source Video Downloader.</p>
+      <p class="muted">Powered by yt-dlp and FFmpeg (merging &amp; re-muxing built in). Supports YouTube, TikTok, Instagram, Facebook, X/Twitter, Reddit, Vimeo, Twitch, SoundCloud and 1000+ more sites. Only download content you have the right to save.</p>
+      <p class="muted">MIT License · v1.0.0</p>
+    </div>
+  </section>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
