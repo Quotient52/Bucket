@@ -1,0 +1,30 @@
+{
+  "name": "bucket",
+  "productName": "Bucket",
+  "version": "1.0.0",
+  "description": "Bucket: A Light-Weight, Open-Source Video Downloader.",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "Bucket contributors",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.bucket.downloader",
+    "productName": "Bucket",
+    "files": ["main.js", "preload.js", "src/**/*", "package.json"],
+    "asarUnpack": ["node_modules/ffmpeg-static/**"],
+    "win": { "target": "nsis", "signAndEditExecutable": false },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
